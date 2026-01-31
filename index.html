@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AyaEnglish.ma | تعلم الإنجليزية بطريقة احترافية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #10b981;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        
+        body {
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo i {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .cta-button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-header {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .service-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .service-header .price {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        
+        .service-body {
+            padding: 30px;
+        }
+        
+        .service-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .service-feature i {
+            color: var(--primary);
+            margin-left: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .highlight-card {
+            border: 2px solid var(--secondary);
+            position: relative;
+        }
+        
+        .highlight-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background-color: var(--secondary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            padding: 80px 0;
+            background-color: #f8fafc;
+        }
+        
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 0 20px;
+            margin-bottom: 30px;
+        }
+        
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+        }
+        
+        .step h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        /* Call to Action */
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+        
+        .cta-button.light {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        .cta-button.light:hover {
+            background-color: #f1f5f9;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h4 {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h4:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-right: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #334155;
+            color: white;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .service-card {
+                margin-bottom: 20px;
+            }
+            
+            .steps-container {
+                flex-direction: column;
+            }
+            
+            .footer-column {
+                flex: 100%;
+            }
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #128C7E;
+        }
+        
+        .phone-number {
+            direction: ltr;
+            unicode-bidi: embed;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/212620664673" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>AyaEnglish.ma</span>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#home">الرئيسية</a>
+                <a href="#services">الخدمات</a>
+                <a href="#how-it-works">طريقة العمل</a>
+                <a href="#contact">اتصل بي</a>
+            </nav>
+            
+            <a href="#services" class="cta-button">ابدأ التعلم الآن</a>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>أقدم دروس خاصة في اللغة الإنجليزية</h1>
+            <p>حسب مستواك وهدفك، بخطة تعلم واضحة تناسبك. احصل على تعليم متميز عبر حصص فيديو مباشرة مع معلمة متخصصة.</p>
+            <a href="#services" class="cta-button">عرض الباقات <i class="fas fa-arrow-left"></i></a>
+        </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>خدماتي الرئيسية</h2>
+                <p>اختر الباقة التي تناسب احتياجاتك التعليمية وابدأ رحلة إتقان اللغة الإنجليزية</p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Monthly Subscription -->
+                <div class="service-card highlight-card">
+                    <div class="highlight-badge">الأكثر طلباً</div>
+                    <div class="service-header">
+                        <h3>اشتراك شهري</h3>
+                        <div class="price">د.م 1200</div>
+                    </div>
+                    <div class="service-body">
+                        <div class="service-feature">
+                            <i class="fas fa-calendar-alt"></i>
+                            <div>
+                                <strong>عدد الحصص:</strong> ثلاثة حصص في الأسبوع
+                            </div>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>مدة الحصة:</strong> ساعة كاملة
+                            </div>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-video"></i>
+                            <div>
+                                <strong>طريقة العمل:</strong> مكالمة فيديو عبر واتساب
+                            </div>
+                        </div>
+                        <a href="https://wa.me/212620664673?text=مرحباً، أرغب في الاشتراك الشهري لدروس الإنجليزية" class="cta-button" style="width: 100%; text-align: center; margin-top: 20px;" target="_blank">
+                            اشترك الآن <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Weekly Subscription -->
+                <div class="service-card">
+                    <div class="service-header" style="background: linear-gradient(to right, #10b981, #059669);">
+                        <h3>اشتراك أسبوعي</h3>
+                        <div class="price">د.م 400</div>
+                    </div>
+                    <div class="service-body">
+                        <div class="service-feature">
+                            <i class="fas fa-calendar-week"></i>
+                            <div>
+                                <strong>عدد الحصص:</strong> ثلاثة حصص في الأسبوع
+                            </div>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>مدة الحصة:</strong> ساعة كاملة
+                            </div>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-video"></i>
+                            <div>
+                                <strong>طريقة العمل:</strong> مكالمة فيديو عبر واتساب
+                            </div>
+                        </div>
+                        <a href="https://wa.me/212620664673?text=مرحباً، أرغب في الاشتراك الأسبوعي لدروس الإنجليزية" class="cta-button" style="width: 100%; text-align: center; margin-top: 20px; background-color: #10b981;" target="_blank">
+                            اشترك الآن <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Single Session -->
+                <div class="service-card">
+                    <div class="service-header" style="background: linear-gradient(to right, #8b5cf6, #7c3aed);">
+                        <h3>ساعة مكالمة</h3>
+                        <div class="price">د.م 150</div>
+                    </div>
+                    <div class="service-body">
+                        <div class="service-feature">
+                            <i class="fas fa-user-clock"></i>
+                            <div>
+                                <strong>عدد الحصص:</strong> حصة واحدة
+                            </div>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>مدة الحصة:</strong> 60 دقيقة
+                            </div>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-video"></i>
+                            <div>
+                                <strong>طريقة العمل:</strong> مكالمة فيديو عبر واتساب
+                            </div>
+                        </div>
+                        <a href="https://wa.me/212620664673?text=مرحباً، أرغب في حجز ساعة مكالمة لدروس الإنجليزية" class="cta-button" style="width: 100%; text-align: center; margin-top: 20px; background-color: #8b5cf6;" target="_blank">
+                            احجز الآن <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>كيف تعمل الخدمة؟</h2>
+                <p>خطوات بسيطة لتبدأ رحلة تعلم اللغة الإنجليزية مع AyaEnglish.ma</p>
+            </div>
+            
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-comment-alt"></i>
+                    </div>
+                    <h4>اتصل بي</h4>
+                    <p>تواصل معي عبر واتساب على الرقم <span class="phone-number">+212 620-664673</span> لنتحدث عن مستواك الحالي وأهدافك من تعلم الإنجليزية</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h4>خطط معك</h4>
+                    <p>أضع خطة تعلم مخصصة تناسب مستواك وأهدافك ووقتك المتاح</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h4>حدد مواعيدك</h4>
+                    <p>نحدد معاً المواعيد المناسبة لك للحصص الأسبوعية</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h4>ابدأ التعلم</h4>
+                    <p>نبدأ حصصنا عبر مكالمات الفيديو على واتساب مع مواد تعليمية مخصصة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>جاهز لتبدأ رحلة إتقان الإنجليزية؟</h2>
+            <p>احصل على خطة تعلم مخصصة تناسب مستواك وأهدافك. تواصل معي الآن وابدأ أولى خطواتك نحو الطلاقة في الإنجليزية.</p>
+            <a href="https://wa.me/212620664673" class="cta-button light" target="_blank">
+                تواصل معي على واتساب <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="logo" style="color: white; margin-bottom: 20px;">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>AyaEnglish.ma</span>
+                    </div>
+                    <p>أقدم دروس خاصة في اللغة الإنجليزية حسب مستوى الطالب وهدفه، بخطة تعلم واضحة تناسبه.</p>
+                    <div class="social-icons">
+                        <a href="https://instagram.com/ayaeenglish.ma" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/212620664673" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="tel:+212620664673">
+                            <i class="fas fa-phone"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>الباقات</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services">الاشتراك الشهري - 1200 درهم</a></li>
+                        <li><a href="#services">الاشتراك الأسبوعي - 400 درهم</a></li>
+                        <li><a href="#services">ساعة مكالمة - 150 درهم</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#services">الخدمات</a></li>
+                        <li><a href="#how-it-works">طريقة العمل</a></li>
+                        <li><a href="https://wa.me/212620664673">اتصل بي</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>معلومات الاتصال</h4>
+                    <ul class="footer-links">
+                        <li>
+                            <i class="fas fa-phone" style="margin-left: 8px;"></i> 
+                            <span class="phone-number">+212 620-664673</span>
+                        </li>
+                        <li>
+                            <i class="fab fa-whatsapp" style="margin-left: 8px;"></i> 
+                            واتساب: <a href="https://wa.me/212620664673" style="color: #25D366;">اضغط هنا</a>
+                        </li>
+                        <li>
+                            <i class="fab fa-instagram" style="margin-left: 8px;"></i> 
+                            <a href="https://instagram.com/ayaeenglish.ma" target="_blank" style="color: #E4405F;">@ayaeenglish.ma</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-globe" style="margin-left: 8px;"></i> 
+                            AyaEnglish.ma
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>AyaEnglish.ma © 2026 | جميع الحقوق محفوظة</p>
+                <p style="margin-top: 10px;"><a href="#" style="color: #94a3b8; text-decoration: none;">الشروط والأحكام</a></p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Highlight active nav link on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Add click-to-call functionality
+        document.querySelectorAll('.phone-number').forEach(el => {
+            el.addEventListener('click', function() {
+                window.open('tel:+212620664673');
+            });
+            el.style.cursor = 'pointer';
+            el.style.textDecoration = 'underline';
+            el.style.textDecorationStyle = 'dotted';
+        });
+    </script>
+</body>
+</html>
